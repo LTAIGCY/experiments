@@ -1,0 +1,62 @@
+conditions:
+  rainy_muddy:
+    first_prefix: rainy_muddy
+    seed_base: 995000
+    workflows:
+      full: rainy_muddy_batch_api.json
+      without_depth: rainy_muddy_wod_batch_api.json
+      without_canny: rainy_muddy_woc_40_api.json
+    prompt: >-
+      Start from the given first frame. Generate a realistic first-person off-road driving video in a rainy muddy condition. The camera must move steadily forward along the visible muddy off-road trail with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside vegetation, scene composition, and overall scene geometry. The ego vehicle remains invisible. No hood, windshield, dashboard, steering wheel, rear-view mirror, windshield wiper, or other vehicles should appear. The video must maintain strong appearance consistency with the provided first frame, especially the overall color tone, brightness, contrast, wet muddy road surface, vegetation, and cloudy overcast lighting. Do not introduce large color deviation from the first frame. The road is a realistic rainy muddy off-road trail with wet dirt, shallow puddles, muddy tire tracks, dark wet soil, and damp roadside vegetation. The road must remain clearly visible and drivable. Maintain realistic outdoor lighting, natural forward motion, high temporal consistency, photorealistic appearance, and no abrupt scene change.
+  snowy_offroad:
+    first_prefix: snowy_offroad
+    seed_base: 996000
+    workflows:
+      full: snowy_offroad_batch_api.json
+      without_depth: snowy_offroad_wod_batch_api.json
+      without_canny: snowy_offroad_woc_40_api.json
+    prompt: >-
+      Start from the given first frame. Generate a realistic first-person off-road driving video in a snowy off-road winter condition. The camera must move steadily forward along the visible snowy off-road trail with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside vegetation, scene composition, and overall scene geometry. The ego vehicle remains invisible. No hood, windshield, dashboard, steering wheel, rear-view mirror, windshield wiper, people, animals, or other vehicles should appear. The video must maintain strong appearance consistency with the provided first frame, especially the overall color tone, brightness, contrast, snow-covered road surface, roadside vegetation, trees, and cloudy overcast winter lighting. Do not introduce large color deviation from the first frame. The road is a realistic snowy off-road trail with compacted snow, shallow tire tracks, partially exposed dirt texture, snow-covered grass, bushes, tree branches, and surrounding ground. The road must remain clearly visible and drivable. Maintain realistic outdoor lighting, natural forward motion, high temporal consistency, photorealistic appearance, and no abrupt scene change.
+  foggy_offroad:
+    first_prefix: foggy_offroad
+    seed_base: 997000
+    workflows:
+      full: foggy_offroad_batch_api.json
+      without_depth: foggy_offroad_wod_batch_api.json
+      without_canny: foggy_offroad_woc_40_api.json
+    prompt: >-
+      Start from the given first frame. Generate a realistic first-person off-road driving video in extremely heavy fog. The camera must move steadily forward along the visible off-road trail with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside vegetation, scene composition, overall terrain geometry, and original road surface appearance. The road material, ground texture, and terrain structure should remain unchanged from the first frame. Dense white-gray fog dominates the scene. Visibility is very low, and the distant road, distant trees, and far background are heavily obscured by fog. The foreground road must remain recognizable and drivable. Maintain strong appearance consistency with the provided first frame, including overall color tone, low-contrast foggy lighting, heavy mist, and scene structure. The ego vehicle remains invisible. No hood, windshield, dashboard, steering wheel, rear-view mirror, windshield wiper, people, animals, or other vehicles should appear. Do not introduce large color deviation from the first frame. Maintain natural forward motion, high temporal consistency, photorealistic appearance, and no abrupt scene change.
+  dusty_sandy:
+    first_prefix: dusty_sandy
+    seed_base: 998000
+    workflows:
+      full: dusty_sandy_track_api.json
+      without_depth: dusty_sandy_wod_batch_api.json
+      without_canny: dusty_sandy_track_woc_40_api.json
+    prompt: >-
+      Start from the given first frame. Generate a realistic first-person off-road driving video. The camera moves steadily forward along the visible road with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside structure, vegetation distribution, and overall scene geometry. The ego vehicle remains invisible. The scene keeps advancing naturally forward rather than pulling away from the camera. Maintain realistic outdoor lighting, natural motion, high temporal consistency, photorealistic appearance, and no abrupt scene change. The road is a dry dusty sandy dirt track with loose pale sand, small gravel, visible tire ruts, dry roadside vegetation, and light dust.
+
+variants:
+  full:
+    workflow_dir: workflows/full
+    output_label: ours
+    filename_suffix: ""
+  without_depth:
+    workflow_dir: workflows/without_depth
+    output_label: without_depth
+    filename_suffix: _wod
+  without_canny:
+    workflow_dir: workflows/without_canny
+    output_label: without_canny
+    filename_suffix: _woc
+
+video:
+  size: 1280*720
+  width: 1280
+  height: 720
+  frames: 49
+  fps: 16
+  sample_solver: unipc
+  sample_steps: 20
+  sample_shift: 5.0
+  sample_guide_scale: 5.0

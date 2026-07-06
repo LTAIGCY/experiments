@@ -34,11 +34,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--frames-per-clip", type=int, default=49)
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--resize", type=int, default=224)
-    parser.add_argument("--output-json", type=Path, default=Path("outputs/fvd_result.json"))
-    parser.add_argument("--feature-dir", type=Path, default=Path("outputs/fvd_features"))
+    parser.add_argument(
+        "--output-json", type=Path, default=Path("outputs/fvd_result.json")
+    )
+    parser.add_argument(
+        "--feature-dir", type=Path, default=Path("outputs/fvd_features")
+    )
     parser.add_argument("--real-cache-name", default="real_orfd_i3d_tfhub_400d.npz")
-    parser.add_argument("--generated-cache-name", default="generated_i3d_tfhub_400d.npz")
-    parser.add_argument("--force", action="store_true", help="Recompute features even if cached .npz files exist.")
+    parser.add_argument(
+        "--generated-cache-name", default="generated_i3d_tfhub_400d.npz"
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Recompute features even if cached .npz files exist.",
+    )
     return parser.parse_args()
 
 
@@ -57,7 +67,9 @@ def discover_generated_clips(root: Path, frames_per_clip: int) -> list[Path]:
 def load_clip(clip_dir: Path, frames_per_clip: int, resize: int) -> np.ndarray:
     frame_paths = sorted(clip_dir.glob("frame_*.png"))
     if len(frame_paths) != frames_per_clip:
-        raise RuntimeError(f"{clip_dir} has {len(frame_paths)} frames, expected {frames_per_clip}")
+        raise RuntimeError(
+            f"{clip_dir} has {len(frame_paths)} frames, expected {frames_per_clip}"
+        )
     frames = []
     for path in frame_paths:
         with Image.open(path) as im:
@@ -86,14 +98,21 @@ def extract_features(
     features = []
     signature = model.signatures["default"]
     for batch_index, batch_dirs in enumerate(batched(clip_dirs, batch_size), start=1):
-        videos = np.stack([load_clip(d, frames_per_clip, resize) for d in batch_dirs], axis=0)
+        videos = np.stack(
+            [load_clip(d, frames_per_clip, resize) for d in batch_dirs], axis=0
+        )
         outputs = signature(rgb_input=tf.convert_to_tensor(videos, dtype=tf.float32))
         feats = outputs["default"].numpy().astype(np.float64)
         features.append(feats)
-        print(f"extracted {min(batch_index * batch_size, len(clip_dirs))}/{len(clip_dirs)} clips", flush=True)
+        print(
+            f"extracted {min(batch_index * batch_size, len(clip_dirs))}/{len(clip_dirs)} clips",
+            flush=True,
+        )
     arr = np.concatenate(features, axis=0)
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(cache_path, features=arr, clip_dirs=np.array([str(p) for p in clip_dirs]))
+    np.savez_compressed(
+        cache_path, features=arr, clip_dirs=np.array([str(p) for p in clip_dirs])
+    )
     return arr
 
 
@@ -111,20 +130,29 @@ def frechet_distance(features1: np.ndarray, features2: np.ndarray) -> float:
     if np.iscomplexobj(covmean):
         if not np.allclose(np.diagonal(covmean).imag, 0, atol=1e-3):
             max_imag = np.max(np.abs(covmean.imag))
-            raise ValueError(f"Imaginary component in sqrtm result is too large: {max_imag}")
+            raise ValueError(
+                f"Imaginary component in sqrtm result is too large: {max_imag}"
+            )
         covmean = covmean.real
-    return float(diff.dot(diff) + np.trace(sigma1) + np.trace(sigma2) - 2 * np.trace(covmean))
+    return float(
+        diff.dot(diff) + np.trace(sigma1) + np.trace(sigma2) - 2 * np.trace(covmean)
+    )
 
 
 def main() -> None:
     args = parse_args()
     real_clips = discover_real_clips(args.real_clips, args.frames_per_clip)
-    generated_clips = discover_generated_clips(args.generated_clips, args.frames_per_clip)
+    generated_clips = discover_generated_clips(
+        args.generated_clips, args.frames_per_clip
+    )
     if not real_clips:
         raise RuntimeError(f"No real clips found in {args.real_clips}")
     if not generated_clips:
         raise RuntimeError(f"No generated clips found in {args.generated_clips}")
-    print(f"real_clips={len(real_clips)} generated_clips={len(generated_clips)}", flush=True)
+    print(
+        f"real_clips={len(real_clips)} generated_clips={len(generated_clips)}",
+        flush=True,
+    )
 
     model = hub.load(I3D_TFHUB_URL)
     real_features = extract_features(
@@ -162,7 +190,9 @@ def main() -> None:
         "generated_feature_cache": str(args.feature_dir / args.generated_cache_name),
     }
     args.output_json.parent.mkdir(parents=True, exist_ok=True)
-    args.output_json.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    args.output_json.write_text(
+        json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

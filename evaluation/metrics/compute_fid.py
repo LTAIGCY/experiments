@@ -33,7 +33,9 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def frechet_distance(mu1: np.ndarray, sigma1: np.ndarray, mu2: np.ndarray, sigma2: np.ndarray) -> float:
+def frechet_distance(
+    mu1: np.ndarray, sigma1: np.ndarray, mu2: np.ndarray, sigma2: np.ndarray
+) -> float:
     mu1 = np.atleast_1d(mu1)
     mu2 = np.atleast_1d(mu2)
     sigma1 = np.atleast_2d(sigma1)
@@ -50,10 +52,14 @@ def frechet_distance(mu1: np.ndarray, sigma1: np.ndarray, mu2: np.ndarray, sigma
     if np.iscomplexobj(covmean):
         if not np.allclose(np.diagonal(covmean).imag, 0, atol=1e-3):
             max_imag = np.max(np.abs(covmean.imag))
-            raise ValueError(f"Imaginary component in sqrtm result is too large: {max_imag}")
+            raise ValueError(
+                f"Imaginary component in sqrtm result is too large: {max_imag}"
+            )
         covmean = covmean.real
 
-    return float(diff.dot(diff) + np.trace(sigma1) + np.trace(sigma2) - 2 * np.trace(covmean))
+    return float(
+        diff.dot(diff) + np.trace(sigma1) + np.trace(sigma2) - 2 * np.trace(covmean)
+    )
 
 
 def count_images(path: Path) -> int:
@@ -63,7 +69,11 @@ def count_images(path: Path) -> int:
 
 def image_files(path: Path) -> list[str]:
     exts = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
-    return [str(p) for p in sorted(path.iterdir()) if p.is_file() and p.suffix.lower() in exts]
+    return [
+        str(p)
+        for p in sorted(path.iterdir())
+        if p.is_file() and p.suffix.lower() in exts
+    ]
 
 
 def main() -> None:
@@ -101,7 +111,9 @@ def main() -> None:
         "implementation": "pytorch-fid InceptionV3 activations + SciPy sqrtm compatible Frechet distance",
     }
     args.output_json.parent.mkdir(parents=True, exist_ok=True)
-    args.output_json.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    args.output_json.write_text(
+        json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

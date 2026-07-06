@@ -1,0 +1,6 @@
+{
+  "rainy_muddy": "/path/to/rainy_muddy/videos",
+  "snowy_offroad": "/path/to/snowy_offroad/videos",
+  "foggy_offroad": "/path/to/foggy_offroad/videos",
+  "dusty_sandy": "/path/to/dusty_sandy/videos"
+}

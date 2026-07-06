@@ -51,7 +51,9 @@ def discover_inputs(args) -> dict[str, Path]:
                 cls = normalize_class_name(child.name, args.classes)
                 if cls is not None and mapping[cls] is None:
                     mapping[cls] = child
-    missing = [cls for cls, path in mapping.items() if path is None or not path.exists()]
+    missing = [
+        cls for cls, path in mapping.items() if path is None or not path.exists()
+    ]
     if missing and not args.allow_missing_classes:
         raise FileNotFoundError(f"Missing generated input folders for: {missing}")
     return {cls: path for cls, path in mapping.items() if path is not None}
@@ -105,7 +107,9 @@ def hamming_hex(a: str, b: str) -> int:
     return bin(int(a, 16) ^ int(b, 16)).count("1")
 
 
-def select_class(cls: str, input_dir: Path, target: int, min_phash_distance: int) -> tuple[list[dict], list[dict]]:
+def select_class(
+    cls: str, input_dir: Path, target: int, min_phash_distance: int
+) -> tuple[list[dict], list[dict]]:
     accepted: list[dict] = []
     rejected: list[dict] = []
     seen_hashes: list[str] = []
@@ -115,7 +119,10 @@ def select_class(cls: str, input_dir: Path, target: int, min_phash_distance: int
             stats = image_stats(path)
             reason = reject_reason(stats)
             if not reason:
-                near_dup = any(hamming_hex(stats["phash"], h) < min_phash_distance for h in seen_hashes)
+                near_dup = any(
+                    hamming_hex(stats["phash"], h) < min_phash_distance
+                    for h in seen_hashes
+                )
                 if near_dup:
                     reason = "near_duplicate"
             row = {"class": cls, "source_path": str(path), **stats}
@@ -132,7 +139,13 @@ def select_class(cls: str, input_dir: Path, target: int, min_phash_distance: int
             accepted.append(row)
             seen_hashes.append(stats["phash"])
         except Exception as exc:
-            rejected.append({"class": cls, "source_path": str(path), "reject_reason": f"read_error:{exc}"})
+            rejected.append(
+                {
+                    "class": cls,
+                    "source_path": str(path),
+                    "reject_reason": f"read_error:{exc}",
+                }
+            )
 
     accepted = sorted(accepted, key=lambda x: x["quality_score"], reverse=True)
     selected = accepted[:target]
@@ -142,7 +155,9 @@ def select_class(cls: str, input_dir: Path, target: int, min_phash_distance: int
     return selected, rejected
 
 
-def make_preview(rows: list[dict], out_path: Path, title: str, max_images: int = 80) -> None:
+def make_preview(
+    rows: list[dict], out_path: Path, title: str, max_images: int = 80
+) -> None:
     sample = rows[:max_images]
     if not sample:
         return
@@ -152,10 +167,14 @@ def make_preview(rows: list[dict], out_path: Path, title: str, max_images: int =
         im.thumbnail((180, 110))
         tile = Image.new("RGB", (190, 140), "white")
         tile.paste(im, ((190 - im.width) // 2, 4))
-        ImageDraw.Draw(tile).text((4, 118), Path(row["source_path"]).stem[:28], fill="black")
+        ImageDraw.Draw(tile).text(
+            (4, 118), Path(row["source_path"]).stem[:28], fill="black"
+        )
         tiles.append(tile)
     cols = 5
-    sheet = Image.new("RGB", (cols * 190, ((len(tiles) + cols - 1) // cols) * 140 + 30), "white")
+    sheet = Image.new(
+        "RGB", (cols * 190, ((len(tiles) + cols - 1) // cols) * 140 + 30), "white"
+    )
     ImageDraw.Draw(sheet).text((8, 8), title, fill="black")
     for i, tile in enumerate(tiles):
         sheet.paste(tile, ((i % cols) * 190, 30 + (i // cols) * 140))
@@ -165,16 +184,22 @@ def make_preview(rows: list[dict], out_path: Path, title: str, max_images: int =
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input-root", default=None, help="Root with class subfolders.")
+    parser.add_argument(
+        "--input-root", default=None, help="Root with class subfolders."
+    )
     parser.add_argument("--rainy-dir", default=None)
     parser.add_argument("--snowy-dir", default=None)
     parser.add_argument("--dusty-dir", default=None)
     parser.add_argument("--foggy-dir", default=None)
     parser.add_argument("--classes", nargs="+", default=CLASSES)
-    parser.add_argument("--output-root", type=Path, default=Path("prepared/generated_curated"))
+    parser.add_argument(
+        "--output-root", type=Path, default=Path("prepared/generated_curated")
+    )
     parser.add_argument("--manifest-root", type=Path, default=Path("manifests"))
     parser.add_argument("--report-root", type=Path, default=Path("outputs"))
-    parser.add_argument("--preview-root", type=Path, default=Path("outputs/review_sheets"))
+    parser.add_argument(
+        "--preview-root", type=Path, default=Path("outputs/review_sheets")
+    )
     parser.add_argument("--output-name", default="ours_firstframes_auto")
     parser.add_argument("--target-per-class", type=int, default=400)
     parser.add_argument("--min-phash-distance", type=int, default=5)
@@ -183,9 +208,15 @@ def main() -> None:
 
     inputs = discover_inputs(args)
     out_root = args.output_root / args.output_name
-    manifest_path = args.manifest_root / f"generated_curated_{args.output_name}_manifest.csv"
-    rejected_path = args.manifest_root / f"generated_curated_{args.output_name}_rejected.csv"
-    summary_path = args.report_root / f"generated_curated_{args.output_name}_summary.json"
+    manifest_path = (
+        args.manifest_root / f"generated_curated_{args.output_name}_manifest.csv"
+    )
+    rejected_path = (
+        args.manifest_root / f"generated_curated_{args.output_name}_rejected.csv"
+    )
+    summary_path = (
+        args.report_root / f"generated_curated_{args.output_name}_summary.json"
+    )
     preview_root = args.preview_root / f"generated_curated_{args.output_name}"
 
     if out_root.exists():
@@ -198,7 +229,9 @@ def main() -> None:
     selected_all: list[dict] = []
     rejected_all: list[dict] = []
     for cls, input_dir in inputs.items():
-        selected, rejected = select_class(cls, input_dir, args.target_per_class, args.min_phash_distance)
+        selected, rejected = select_class(
+            cls, input_dir, args.target_per_class, args.min_phash_distance
+        )
         class_out = out_root / cls
         class_out.mkdir(parents=True, exist_ok=True)
         for i, row in enumerate(selected):
@@ -209,7 +242,11 @@ def main() -> None:
             row["output_sha1"] = sha1_file(dst)
             selected_all.append(row)
         rejected_all.extend(rejected)
-        make_preview(selected, preview_root / f"{cls}_selected_preview.png", f"{args.output_name} / {cls}")
+        make_preview(
+            selected,
+            preview_root / f"{cls}_selected_preview.png",
+            f"{args.output_name} / {cls}",
+        )
 
     pd.DataFrame(selected_all).to_csv(manifest_path, index=False)
     pd.DataFrame(rejected_all).to_csv(rejected_path, index=False)
@@ -218,8 +255,18 @@ def main() -> None:
         "manifest": str(manifest_path),
         "rejected_manifest": str(rejected_path),
         "target_per_class": args.target_per_class,
-        "selected_by_class": pd.DataFrame(selected_all).groupby("class").size().to_dict() if selected_all else {},
-        "rejected_by_reason": pd.DataFrame(rejected_all).groupby("reject_reason").size().to_dict() if rejected_all else {},
+        "selected_by_class": pd.DataFrame(selected_all)
+        .groupby("class")
+        .size()
+        .to_dict()
+        if selected_all
+        else {},
+        "rejected_by_reason": pd.DataFrame(rejected_all)
+        .groupby("reject_reason")
+        .size()
+        .to_dict()
+        if rejected_all
+        else {},
         "note": "Generated images are intended for train augmentation only. Do not add them to val/test.",
     }
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")

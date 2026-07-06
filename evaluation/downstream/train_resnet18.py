@@ -1,10 +1,8 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import random
-from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -95,7 +93,9 @@ def build_transforms() -> tuple[transforms.Compose, transforms.Compose]:
             transforms.Resize((256, 256)),
             transforms.RandomResizedCrop(224, scale=(0.75, 1.0)),
             transforms.RandomHorizontalFlip(p=0.5),
-            transforms.ColorJitter(brightness=0.15, contrast=0.15, saturation=0.12, hue=0.02),
+            transforms.ColorJitter(
+                brightness=0.15, contrast=0.15, saturation=0.12, hue=0.02
+            ),
             transforms.ToTensor(),
             transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
         ]
@@ -111,7 +111,9 @@ def build_transforms() -> tuple[transforms.Compose, transforms.Compose]:
     return train_tf, eval_tf
 
 
-def build_model(num_classes: int, pretrained: bool, freeze_backbone: bool = False) -> nn.Module:
+def build_model(
+    num_classes: int, pretrained: bool, freeze_backbone: bool = False
+) -> nn.Module:
     if pretrained:
         try:
             weights = models.ResNet18_Weights.IMAGENET1K_V1
@@ -151,9 +153,13 @@ def evaluate(model: nn.Module, loader: DataLoader, device: torch.device) -> dict
     }
 
 
-def train_one_run(args, run_dir: Path, seed: int, generated_rows: list[tuple[Path, int, str]]) -> dict:
+def train_one_run(
+    args, run_dir: Path, seed: int, generated_rows: list[tuple[Path, int, str]]
+) -> dict:
     set_seed(seed)
-    device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() and not args.cpu else "cpu"
+    )
     train_tf, eval_tf = build_transforms()
     real_root = Path(args.real_root)
 
@@ -165,14 +171,42 @@ def train_one_run(args, run_dir: Path, seed: int, generated_rows: list[tuple[Pat
     val_ds = ImageListDataset(val_rows, eval_tf)
     test_ds = ImageListDataset(test_rows, eval_tf)
 
-    train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers, pin_memory=True)
-    val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers, pin_memory=True)
-    test_loader = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers, pin_memory=True)
+    train_loader = DataLoader(
+        train_ds,
+        batch_size=args.batch_size,
+        shuffle=True,
+        num_workers=args.num_workers,
+        pin_memory=True,
+    )
+    val_loader = DataLoader(
+        val_ds,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=args.num_workers,
+        pin_memory=True,
+    )
+    test_loader = DataLoader(
+        test_ds,
+        batch_size=args.batch_size,
+        shuffle=False,
+        num_workers=args.num_workers,
+        pin_memory=True,
+    )
 
-    model = build_model(len(CLASSES), pretrained=not args.no_pretrained, freeze_backbone=args.freeze_backbone).to(device)
+    model = build_model(
+        len(CLASSES),
+        pretrained=not args.no_pretrained,
+        freeze_backbone=args.freeze_backbone,
+    ).to(device)
     criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=args.lr, weight_decay=args.weight_decay)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(args.epochs, 1))
+    optimizer = torch.optim.AdamW(
+        (p for p in model.parameters() if p.requires_grad),
+        lr=args.lr,
+        weight_decay=args.weight_decay,
+    )
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=max(args.epochs, 1)
+    )
 
     best_macro = -1.0
     best_path = run_dir / f"best_seed{seed}.pt"
@@ -180,7 +214,9 @@ def train_one_run(args, run_dir: Path, seed: int, generated_rows: list[tuple[Pat
     for epoch in range(1, args.epochs + 1):
         model.train()
         total_loss = 0.0
-        for images, labels, _, _ in tqdm(train_loader, desc=f"seed {seed} epoch {epoch}/{args.epochs}", leave=False):
+        for images, labels, _, _ in tqdm(
+            train_loader, desc=f"seed {seed} epoch {epoch}/{args.epochs}", leave=False
+        ):
             images = images.to(device, non_blocking=True)
             labels = labels.to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
@@ -191,7 +227,9 @@ def train_one_run(args, run_dir: Path, seed: int, generated_rows: list[tuple[Pat
             total_loss += float(loss.item()) * images.size(0)
         scheduler.step()
         val_metrics = evaluate(model, val_loader, device)
-        history.append({"epoch": epoch, "loss": total_loss / max(len(train_ds), 1), **val_metrics})
+        history.append(
+            {"epoch": epoch, "loss": total_loss / max(len(train_ds), 1), **val_metrics}
+        )
         if val_metrics["macro_f1"] > best_macro:
             best_macro = val_metrics["macro_f1"]
             torch.save(model.state_dict(), best_path)
@@ -209,13 +247,22 @@ def train_one_run(args, run_dir: Path, seed: int, generated_rows: list[tuple[Pat
         "test": test_metrics,
         "best_checkpoint": str(best_path),
     }
-    (run_dir / f"metrics_seed{seed}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (run_dir / f"metrics_seed{seed}.json").write_text(
+        json.dumps(result, indent=2), encoding="utf-8"
+    )
     return result
 
 
 def save_confusion_matrix(cm: list[list[int]], out_path: Path) -> None:
     plt.figure(figsize=(5.2, 4.4))
-    sns.heatmap(np.array(cm), annot=True, fmt="d", cmap="Blues", xticklabels=CLASSES, yticklabels=CLASSES)
+    sns.heatmap(
+        np.array(cm),
+        annot=True,
+        fmt="d",
+        cmap="Blues",
+        xticklabels=CLASSES,
+        yticklabels=CLASSES,
+    )
     plt.xlabel("Predicted")
     plt.ylabel("True")
     plt.tight_layout()
@@ -248,8 +295,13 @@ def summarize(results: list[dict], out_dir: Path, experiment_name: str) -> dict:
     return {
         "experiment": experiment_name,
         "per_seed": rows,
-        "mean": df.drop(columns=["experiment", "seed"]).mean(numeric_only=True).to_dict(),
-        "std": df.drop(columns=["experiment", "seed"]).std(numeric_only=True).fillna(0).to_dict(),
+        "mean": df.drop(columns=["experiment", "seed"])
+        .mean(numeric_only=True)
+        .to_dict(),
+        "std": df.drop(columns=["experiment", "seed"])
+        .std(numeric_only=True)
+        .fillna(0)
+        .to_dict(),
         "confusion_matrix_mean_rounded": cm_mean,
     }
 
@@ -257,7 +309,11 @@ def summarize(results: list[dict], out_dir: Path, experiment_name: str) -> dict:
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--real-root", default="data/downstream/real_curated")
-    parser.add_argument("--generated-root", default=None, help="Optional generated image root with class subfolders. Added to train only.")
+    parser.add_argument(
+        "--generated-root",
+        default=None,
+        help="Optional generated image root with class subfolders. Added to train only.",
+    )
     parser.add_argument("--experiment-name", default=None)
     parser.add_argument("--output-root", default="outputs/downstream_resnet18")
     parser.add_argument("--classes", nargs="+", default=CLASSES)
@@ -294,7 +350,9 @@ def main() -> None:
     for seed in args.seeds:
         results.append(train_one_run(args, out_dir, seed, generated_rows))
     summary = summarize(results, out_dir, experiment_name)
-    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (out_dir / "summary.json").write_text(
+        json.dumps(summary, indent=2), encoding="utf-8"
+    )
     print(json.dumps(summary, indent=2))
     print(f"Saved to: {out_dir}")
 
