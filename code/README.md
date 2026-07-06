@@ -1,6 +1,6 @@
 # Real-Image-Guided Off-Road Video Generation
 
-Official anonymized code for **Real-Image-Guided Approach to Video Generation for Autonomous Off-Road Driving**.
+Anonymized implementation of Real-Image-Guided Approach to Video Generation for Autonomous Off-Road Driving**.
 
 The approach first transfers a real off-road image to a target terrain-weather appearance with SDXL, Depth Anything V2, Canny edges, and ControlNet. The translated image is then used as the initial frame of Wan2.1-I2V. Experiments cover four long-tail conditions:
 
