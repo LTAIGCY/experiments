@@ -1,0 +1,131 @@
+{
+    "protocol":  {
+                     "classes":  [
+                                     "snowy_offroad",
+                                     "dusty_sandy"
+                                 ],
+                     "real_per_class":  {
+                                            "train":  40,
+                                            "val":  10,
+                                            "test":  30
+                                        },
+                     "generated_train_per_class":  200,
+                     "seeds":  [
+                                   0,
+                                   1,
+                                   2
+                               ]
+                 },
+    "real_only":  {
+                      "experiment":  "binary_snowy_dusty_real_only_3seed",
+                      "per_seed":  [
+                                       {
+                                           "experiment":  "binary_snowy_dusty_real_only_3seed",
+                                           "seed":  0,
+                                           "acc":  0.9833333333333333,
+                                           "macro_f1":  0.9833287024173382,
+                                           "worst_class_f1":  0.9830508474576272,
+                                           "snowy_offroad_f1":  0.9836065573770492,
+                                           "dusty_sandy_f1":  0.9830508474576272
+                                       },
+                                       {
+                                           "experiment":  "binary_snowy_dusty_real_only_3seed",
+                                           "seed":  1,
+                                           "acc":  0.9666666666666667,
+                                           "macro_f1":  0.9666295884315907,
+                                           "worst_class_f1":  0.9655172413793104,
+                                           "snowy_offroad_f1":  0.967741935483871,
+                                           "dusty_sandy_f1":  0.9655172413793104
+                                       },
+                                       {
+                                           "experiment":  "binary_snowy_dusty_real_only_3seed",
+                                           "seed":  2,
+                                           "acc":  0.7333333333333333,
+                                           "macro_f1":  0.7129186602870814,
+                                           "worst_class_f1":  0.6363636363636364,
+                                           "snowy_offroad_f1":  0.7894736842105263,
+                                           "dusty_sandy_f1":  0.6363636363636364
+                                       }
+                                   ],
+                      "mean":  {
+                                   "acc":  0.8944444444444444,
+                                   "macro_f1":  0.8876256503786703,
+                                   "worst_class_f1":  0.8616439084001913,
+                                   "snowy_offroad_f1":  0.9136073923571488,
+                                   "dusty_sandy_f1":  0.8616439084001913
+                               },
+                      "std":  {
+                                  "acc":  0.13977495139343474,
+                                  "macro_f1":  0.15153090243288364,
+                                  "worst_class_f1":  0.1952953086025764,
+                                  "snowy_offroad_f1":  0.1077951978551295,
+                                  "dusty_sandy_f1":  0.1952953086025764
+                              },
+                      "confusion_matrix_mean_rounded":  [
+                                                            [
+                                                                30,
+                                                                0
+                                                            ],
+                                                            [
+                                                                6,
+                                                                24
+                                                            ]
+                                                        ]
+                  },
+    "real_plus_generated":  {
+                                "experiment":  "binary_snowy_dusty_real_plus_ours400_3seed",
+                                "per_seed":  [
+                                                 {
+                                                     "experiment":  "binary_snowy_dusty_real_plus_ours400_3seed",
+                                                     "seed":  0,
+                                                     "acc":  0.9666666666666667,
+                                                     "macro_f1":  0.9666295884315907,
+                                                     "worst_class_f1":  0.9655172413793104,
+                                                     "snowy_offroad_f1":  0.967741935483871,
+                                                     "dusty_sandy_f1":  0.9655172413793104
+                                                 },
+                                                 {
+                                                     "experiment":  "binary_snowy_dusty_real_plus_ours400_3seed",
+                                                     "seed":  1,
+                                                     "acc":  1.0,
+                                                     "macro_f1":  1.0,
+                                                     "worst_class_f1":  1.0,
+                                                     "snowy_offroad_f1":  1.0,
+                                                     "dusty_sandy_f1":  1.0
+                                                 },
+                                                 {
+                                                     "experiment":  "binary_snowy_dusty_real_plus_ours400_3seed",
+                                                     "seed":  2,
+                                                     "acc":  1.0,
+                                                     "macro_f1":  1.0,
+                                                     "worst_class_f1":  1.0,
+                                                     "snowy_offroad_f1":  1.0,
+                                                     "dusty_sandy_f1":  1.0
+                                                 }
+                                             ],
+                                "mean":  {
+                                             "acc":  0.9888888888888889,
+                                             "macro_f1":  0.988876529477197,
+                                             "worst_class_f1":  0.9885057471264368,
+                                             "snowy_offroad_f1":  0.989247311827957,
+                                             "dusty_sandy_f1":  0.9885057471264368
+                                         },
+                                "std":  {
+                                            "acc":  0.01924500897298752,
+                                            "macro_f1":  0.019266416101989682,
+                                            "worst_class_f1":  0.019908629972056037,
+                                            "snowy_offroad_f1":  0.018624202231923397,
+                                            "dusty_sandy_f1":  0.019908629972056037
+                                        },
+                                "confusion_matrix_mean_rounded":  [
+                                                                      [
+                                                                          30,
+                                                                          0
+                                                                      ],
+                                                                      [
+                                                                          1,
+                                                                          29
+                                                                      ]
+                                                                  ]
+                            }
+}

@@ -1,0 +1,11 @@
+# Copy this file to configs/paths.local.yaml and replace every placeholder.
+# paths.local.yaml is ignored by Git and may contain machine-specific paths.
+comfyui_root: /path/to/ComfyUI
+wan_root: /path/to/Wan2.1
+wan_checkpoint: /path/to/Wan2.1-I2V-14B-720P
+i2vgenxl_model: /path/to/I2VGen-XL
+cogvideox_model: /path/to/CogVideoX-5B-I2V
+raw_images: /path/to/ComfyUI/input
+first_frames_root: /path/to/first_frames
+video_output_root: /path/to/generated_videos
+archive_root: /path/to/archives
