@@ -1,0 +1,25 @@
+approach,condition,completion_time_evidence,clip_count,seed_rule,raw_output,normalization
+Ours,rainy_muddy,2026-06-19T08:41:53+08:00,40,2026061800+index,49f@16fps 1280x720,none
+Ours,snowy_offroad,2026-06-19T15:58:40+08:00,40,223456+index,49f@16fps 1280x720,none
+Ours,foggy_offroad,2026-06-20T08:36:16+08:00,40,623456+index,49f@16fps 1280x720,none
+Ours,dusty_sandy,not_retained,40,not_retained,81f@16fps 1104x816,first 49 frames then resize to 1280x720
+I2VGen-XL,rainy_muddy,2026-06-20T12:46:40+08:00,40,830000+index,24f@8fps 1280x704,resample to 48f@16fps then duplicate terminal frame
+I2VGen-XL,snowy_offroad,2026-06-20T11:32:17+08:00,40,820000+index,24f@8fps 1280x704,resample to 48f@16fps then duplicate terminal frame
+I2VGen-XL,foggy_offroad,2026-06-20T10:16:25+08:00,40,810000+index,24f@8fps 1280x704,resample to 48f@16fps then duplicate terminal frame
+I2VGen-XL,dusty_sandy,2026-06-20T13:56:38+08:00,40,840000+index,24f@8fps 1280x704,resample to 48f@16fps then duplicate terminal frame
+CogVideoX-5B-I2V,rainy_muddy,2026-06-21T00:47:49+08:00,40,960000+index,49f@16fps native 720x480,resize to 1280x720
+CogVideoX-5B-I2V,snowy_offroad,2026-06-21T04:18:11+08:00,40,980000+index,49f@16fps native 720x480,resize to 1280x720
+CogVideoX-5B-I2V,foggy_offroad,2026-06-20T21:14:46+08:00,40,950000+index,49f@16fps native 720x480,resize to 1280x720
+CogVideoX-5B-I2V,dusty_sandy,2026-06-20T17:38:51+08:00,40,940000+index,49f@16fps native 720x480,resize to 1280x720
+Direct Wan2.1-I2V,rainy_muddy,2026-06-21T17:42:48+08:00,40,991000+index,49f@16fps 1280x720,none
+Direct Wan2.1-I2V,snowy_offroad,2026-06-21T10:59:37+08:00,40,992000+index,49f@16fps 1280x720,none
+Direct Wan2.1-I2V,foggy_offroad,2026-06-22T01:20:32+08:00,40,993000+index,49f@16fps 1280x720,none
+Direct Wan2.1-I2V,dusty_sandy,2026-06-22T08:04:21+08:00,40,994000+index,49f@16fps 1280x720,none
+Without depth control,rainy_muddy,2026-06-22T16:32:08+08:00,40,995000+index,49f@16fps 1280x720,none
+Without depth control,snowy_offroad,2026-06-22T23:17:27+08:00,40,996000+index,49f@16fps 1280x720,none
+Without depth control,foggy_offroad,2026-06-23T06:12:02+08:00,40,997000+index,49f@16fps 1280x720,none
+Without depth control,dusty_sandy,2026-06-23T12:56:57+08:00,40,998000+index,49f@16fps 1280x720,none
+Without Canny control,rainy_muddy,2026-06-25T04:04:51+08:00,40,1004000+index,49f@16fps 1280x720,none
+Without Canny control,snowy_offroad,2026-06-24T07:37:21+08:00,40,1001000+index,49f@16fps 1280x720,none
+Without Canny control,foggy_offroad,2026-06-24T14:27:20+08:00,40,1002000+index,49f@16fps 1280x720,none
+Without Canny control,dusty_sandy,2026-06-24T21:15:43+08:00,40,1003000+index,49f@16fps 1280x720,none

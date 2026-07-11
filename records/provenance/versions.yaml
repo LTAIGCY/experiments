@@ -1,0 +1,26 @@
+runtime:
+  pytorch: 2.8.0+cu128
+  diffusers: 0.31.0
+  transformers: 4.46.3
+  accelerate: 1.1.1
+  opencv: 4.13.0
+
+repositories:
+  wan2_1:
+    commit: 9737cba9c1c3c4d04b33fcad41c111989865d315
+    local_patch: patches/wan2.1_offroad_negative_prompt.patch
+  comfyui:
+    commit: 138571da955d85935baa09371ac2b67ea8b7a8ca
+  comfyui_controlnet_aux:
+    commit: e8b689a513c3e6b63edc44066560ca5919c0576e
+  pytorch_frechet_video_distance:
+    commit: 431844ef10417f661dbe47832831ab0558acb340
+
+models:
+  wan2_1: Wan2.1-I2V-14B-720P
+  sdxl: sd_xl_base_1.0.safetensors
+  depth_controlnet: diffusers_xl_depth_mid.safetensors
+  canny_controlnet: diffusers_xl_canny_mid.safetensors
+  depth_anything_v2: depth_anything_v2_vitl.pth
+  i2vgen_xl: I2VGen-XL
+  cogvideox: CogVideoX-5B-I2V

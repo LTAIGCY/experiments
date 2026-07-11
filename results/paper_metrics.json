@@ -1,0 +1,16 @@
+{
+  "generation_metrics": {
+    "I2VGen-XL": {"fid": 93.4804878685569, "fvd": 1080.3122942985265, "static_clip_count": 31, "static_rate_percent": 19.375},
+    "CogVideoX-5B-I2V": {"fid": 87.1092525707042, "fvd": 864.6828589886595, "static_clip_count": 71, "static_rate_percent": 44.375},
+    "Direct Wan2.1-I2V": {"fid": 96.9793577687129, "fvd": 1011.7531064712753, "static_clip_count": 32, "static_rate_percent": 20.0},
+    "Img2Img w/o depth control": {"fid": 99.66315175516286, "fvd": 831.8046028343638, "static_clip_count": 78, "static_rate_percent": 48.75},
+    "Img2Img w/o Canny control": {"fid": 90.75419105828539, "fvd": 881.413913192609, "static_clip_count": 63, "static_rate_percent": 39.375},
+    "Ours": {"fid": 86.55550630753808, "fvd": 779.4034712680113, "static_clip_count": 50, "static_rate_percent": 31.25}
+  },
+  "downstream_binary": {
+    "classes": ["snowy_offroad", "dusty_sandy"],
+    "seeds": [0, 1, 2],
+    "real_only": {"accuracy_percent": 89.44444444444444, "macro_f1_percent": 88.76256503786703},
+    "real_plus_400_generated": {"accuracy_percent": 98.88888888888889, "macro_f1_percent": 98.8876529477197}
+  }
+}

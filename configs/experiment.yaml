@@ -1,0 +1,191 @@
+conditions:
+  rainy_muddy:
+    first_prefix: rainy_muddy
+    seed_bases:
+      full: 2026061800
+      without_depth: 995000
+      without_canny: 1004000
+      direct: 991000
+    transfer:
+      steps: 35
+      cfg: 6.5
+      denoise: 0.8
+      depth_strength: 0.65
+      canny_strength: 0.25
+    baselines:
+      i2vgen_xl:
+        seed_base: 830000
+        prompt: >-
+          realistic first-person off-road driving video, rainy muddy condition, wet muddy road, shallow puddles, muddy tire tracks, dark wet soil, damp roadside vegetation, cloudy overcast lighting, stable forward camera motion, preserve original road layout and terrain, photorealistic
+        negative_prompt: >-
+          clear sky, sunny weather, blue sky, dry road, snow, heavy fog, vehicle, car, person, text, watermark, cartoon, painting, unrealistic motion, camera shake, sudden scene change
+      cogvideox:
+        seed_base: 960000
+        prompt: >-
+          realistic first-person off-road driving video in rainy muddy condition, wet muddy dirt road, shallow puddles, muddy tire tracks, dark wet soil, damp roadside vegetation, cloudy overcast lighting, stable forward camera motion, preserve original road layout and terrain, no vehicle, no people, photorealistic
+    workflows:
+      full: rainy_muddy_batch_api.json
+      without_depth: rainy_muddy_wod_batch_api.json
+      without_canny: rainy_muddy_woc_40_api.json
+    prompt: >-
+      Start from the given first frame. Generate a realistic first-person off-road driving video in a rainy muddy condition. The camera must move steadily forward along the visible muddy off-road trail with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside vegetation, scene composition, and overall scene geometry. The ego vehicle remains invisible. No hood, windshield, dashboard, steering wheel, rear-view mirror, windshield wiper, or other vehicles should appear. The video must maintain strong appearance consistency with the provided first frame, especially the overall color tone, brightness, contrast, wet muddy road surface, vegetation, and cloudy overcast lighting. Do not introduce large color deviation from the first frame. The road is a realistic rainy muddy off-road trail with wet dirt, shallow puddles, muddy tire tracks, dark wet soil, and damp roadside vegetation. The road must remain clearly visible and drivable. Maintain realistic outdoor lighting, natural forward motion, high temporal consistency, photorealistic appearance, and no abrupt scene change.
+  snowy_offroad:
+    first_prefix: snowy_offroad
+    seed_bases:
+      full: 223456
+      without_depth: 996000
+      without_canny: 1001000
+      direct: 992000
+    transfer:
+      steps: 35
+      cfg: 8.5
+      denoise: 0.8
+      depth_strength: 0.75
+      canny_strength: 0.15
+    baselines:
+      i2vgen_xl:
+        seed_base: 820000
+        prompt: >-
+          realistic first-person off-road driving video, snowy off-road winter condition, compacted snow on the road, shallow tire tracks, partially exposed dirt texture, snow-covered grass, bushes and tree branches, cloudy overcast winter lighting, low-speed stable forward camera motion, preserve original road layout and terrain, photorealistic
+        negative_prompt: >-
+          clear sky, sunny weather, blue sky, dry road, muddy road, heavy rain, vehicle, car, person, text, watermark, cartoon, painting, unrealistic motion, camera shake, sudden scene change
+      cogvideox:
+        seed_base: 980000
+        prompt_source: condition
+    workflows:
+      full: snowy_offroad_batch_api.json
+      without_depth: snowy_offroad_wod_batch_api.json
+      without_canny: snowy_offroad_woc_40_api.json
+    prompt: >-
+      Start from the given first frame. Generate a realistic first-person off-road driving video in a snowy off-road winter condition. The camera must move steadily forward along the visible snowy off-road trail with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside vegetation, scene composition, and overall scene geometry. The ego vehicle remains invisible. No hood, windshield, dashboard, steering wheel, rear-view mirror, windshield wiper, people, animals, or other vehicles should appear. The video must maintain strong appearance consistency with the provided first frame, especially the overall color tone, brightness, contrast, snow-covered road surface, roadside vegetation, trees, and cloudy overcast winter lighting. Do not introduce large color deviation from the first frame. The road is a realistic snowy off-road trail with compacted snow, shallow tire tracks, partially exposed dirt texture, snow-covered grass, bushes, tree branches, and surrounding ground. The road must remain clearly visible and drivable. Maintain realistic outdoor lighting, natural forward motion, high temporal consistency, photorealistic appearance, and no abrupt scene change.
+  foggy_offroad:
+    first_prefix: foggy_offroad
+    seed_bases:
+      full: 623456
+      without_depth: 997000
+      without_canny: 1002000
+      direct: 993000
+    transfer:
+      steps: 35
+      cfg: 9.0
+      denoise: 0.85
+      depth_strength: 0.80
+      canny_strength: 0.45
+    baselines:
+      i2vgen_xl:
+        seed_base: 810000
+        prompt: >-
+          realistic first-person off-road driving video, extremely heavy fog, dense white-gray mist, low visibility, distant road and trees obscured by fog, stable forward camera motion, preserve original road layout and terrain, photorealistic
+        negative_prompt: >-
+          clear sky, sunny weather, blue sky, high visibility, sharp distant background, strong sunlight, vehicle, car, person, text, watermark, cartoon, painting, unrealistic motion, camera shake, sudden scene change
+      cogvideox:
+        seed_base: 950000
+        prompt_source: condition
+    workflows:
+      full: foggy_offroad_batch_api.json
+      without_depth: foggy_offroad_wod_batch_api.json
+      without_canny: foggy_offroad_woc_40_api.json
+    prompt: >-
+      Start from the given first frame. Generate a realistic first-person off-road driving video in extremely heavy fog. The camera must move steadily forward along the visible off-road trail with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside vegetation, scene composition, overall terrain geometry, and original road surface appearance. The road material, ground texture, and terrain structure should remain unchanged from the first frame. Dense white-gray fog dominates the scene. Visibility is very low, and the distant road, distant trees, and far background are heavily obscured by fog. The foreground road must remain recognizable and drivable. Maintain strong appearance consistency with the provided first frame, including overall color tone, low-contrast foggy lighting, heavy mist, and scene structure. The ego vehicle remains invisible. No hood, windshield, dashboard, steering wheel, rear-view mirror, windshield wiper, people, animals, or other vehicles should appear. Do not introduce large color deviation from the first frame. Maintain natural forward motion, high temporal consistency, photorealistic appearance, and no abrupt scene change.
+  dusty_sandy:
+    first_prefix: dusty_sandy
+    seed_bases:
+      full: 998000
+      without_depth: 998000
+      without_canny: 1003000
+      direct: 994000
+    historical_full_seed_status: unavailable
+    transfer:
+      steps: 35
+      cfg: 6.0
+      denoise: 0.8
+      depth_strength: 0.75
+      canny_strength: 0.60
+    baselines:
+      i2vgen_xl:
+        seed_base: 840000
+        prompt: >-
+          realistic first-person off-road driving video, dry dusty sandy dirt track, loose pale sand, small gravel, visible tire ruts, dry roadside vegetation, light dust, stable forward camera motion, preserve original road layout and terrain, photorealistic
+        negative_prompt: >-
+          rain, wet road, muddy road, snow, heavy fog, clear asphalt road, vehicle, car, person, text, watermark, cartoon, painting, unrealistic motion, camera shake, sudden scene change
+      cogvideox:
+        seed_base: 940000
+        prompt: >-
+          realistic first-person off-road driving video, dry dusty sandy dirt track, loose pale sand, small gravel, visible tire ruts, dry roadside vegetation, light dust, stable forward camera motion, preserve original road layout and terrain, photorealistic
+    workflows:
+      full: dusty_sandy_track_api.json
+      without_depth: dusty_sandy_wod_batch_api.json
+      without_canny: dusty_sandy_track_woc_40_api.json
+    prompt: >-
+      Start from the given first frame. Generate a realistic first-person off-road driving video. The camera moves steadily forward along the visible road with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside structure, vegetation distribution, and overall scene geometry. The ego vehicle remains invisible. The scene keeps advancing naturally forward rather than pulling away from the camera. Maintain realistic outdoor lighting, natural motion, high temporal consistency, photorealistic appearance, and no abrupt scene change. The road is a dry dusty sandy dirt track with loose pale sand, small gravel, visible tire ruts, dry roadside vegetation, and light dust.
+
+variants:
+  full:
+    workflow_dir: generation/terrain_transfer/workflows/full
+    output_label: ours
+    filename_suffix: ""
+  without_depth:
+    workflow_dir: generation/terrain_transfer/workflows/without_depth
+    output_label: without_depth
+    filename_suffix: _wod
+  without_canny:
+    workflow_dir: generation/terrain_transfer/workflows/without_canny
+    output_label: without_canny
+    filename_suffix: _woc
+
+video:
+  size: 1280*720
+  width: 1280
+  height: 720
+  frames: 49
+  fps: 16
+  sample_solver: unipc
+  sample_steps: 20
+  sample_shift: 5.0
+  sample_guide_scale: 5.0
+  offload_model: true
+  ulysses_size: 1
+  ring_size: 1
+
+models:
+  sdxl_checkpoint: sd_xl_base_1.0.safetensors
+  depth_controlnet: diffusers_xl_depth_mid.safetensors
+  canny_controlnet: diffusers_xl_canny_mid.safetensors
+  depth_preprocessor: depth_anything_v2_vitl.pth
+  preprocessor_resolution: 512
+  wan_task: i2v-14B
+
+evaluation:
+  real_dataset: ORFD
+  method_clips: 160
+  frames_per_clip: 49
+  aggregate_fid_frames: 7840
+  fvd_resize: 224
+  static_rate:
+    evaluated_frames: 48
+    adjacent_pairs: 47
+    resize: [256, 144]
+    threshold: 0.5332745841208925
+
+downstream:
+  classes: [snowy_offroad, dusty_sandy]
+  real_per_class: {train: 40, val: 10, test: 30}
+  generated_train_per_class: 200
+  seeds: [0, 1, 2]
+  epochs: 25
+  batch_size: 32
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+
+historical_normalization:
+  dusty_sandy_full:
+    raw_frames: 81
+    raw_resolution: [1104, 816]
+    evaluated_frames: 49
+    evaluated_resolution: [1280, 720]
+  i2vgen_xl:
+    raw_frames: 24
+    raw_fps: 8
+    resampled_frames: 48
+    terminal_padding_frames: 1
+    evaluated_frames: 49
