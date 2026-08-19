@@ -25,11 +25,11 @@ PROMPT = (
     "and no abrupt scene change."
 )
 
-# 论文对齐设置
+# Settings aligned with the paper evaluation protocol.
 NUM_FRAMES = 49
 FPS = 16
 
-# CogVideoX 原生分辨率更适合 720x480，最后再转成 1280x720
+# Generate at the more suitable native 720x480 resolution, then normalize to 1280x720.
 COG_WIDTH = 720
 COG_HEIGHT = 480
 FINAL_WIDTH = 1280

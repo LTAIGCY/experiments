@@ -6,7 +6,7 @@ FIRSTFRAME_DIR="/path/to/datasets/firstframes/rainy_muddy_40_firstframes_v2"
 WAN_DIR="/path/to/Wan2.1"
 CKPT_DIR="/path/to/Wan2.1/models/Wan2.1-I2V-14B-720P"
 
-# 新输出目录，避免和前面旧视频冲突
+# Use a new output directory to avoid conflicts with previously generated videos.
 OUT_DIR="/path/to/datasets/gen_videos_pilot/ours/rainy_muddy_3s_from_firstframes_v2_correct"
 
 mkdir -p "$OUT_DIR"
@@ -20,23 +20,23 @@ echo "Output video dir     : $OUT_DIR"
 echo "================================================"
 
 echo
-echo "==== Step 1: 检查输入首帧目录 ===="
+echo "==== Step 1: Check the input first-frame directory ===="
 if [ ! -d "$FIRSTFRAME_DIR" ]; then
-    echo "[ERROR] 找不到首帧目录: $FIRSTFRAME_DIR"
+    echo "[ERROR] First-frame directory not found: $FIRSTFRAME_DIR"
     exit 1
 fi
 
-echo "首帧数量："
+echo "First-frame count:"
 find "$FIRSTFRAME_DIR" -maxdepth 1 -type f -name "rainy_muddy_*.png" | sort | wc -l
 
-echo "前几张："
+echo "First files:"
 find "$FIRSTFRAME_DIR" -maxdepth 1 -type f -name "rainy_muddy_*.png" | sort | head
 
-echo "后几张："
+echo "Last files:"
 find "$FIRSTFRAME_DIR" -maxdepth 1 -type f -name "rainy_muddy_*.png" | sort | tail
 
 echo
-echo "==== Step 2: 检查 rainy_muddy_000.png ~ rainy_muddy_039.png 是否齐全 ===="
+echo "==== Step 2: Check rainy_muddy_000.png through rainy_muddy_039.png ===="
 MISSING=0
 for n in $(seq 0 39); do
     i=$(printf "%03d" "$n")
@@ -48,14 +48,14 @@ for n in $(seq 0 39); do
 done
 
 if [ "$MISSING" -ne 0 ]; then
-    echo "[ERROR] 缺少 $MISSING 张标准命名首帧。请先检查文件名。"
+    echo "[ERROR] $MISSING standard first-frame files are missing. Check the filenames."
     exit 1
 fi
 
-echo "[OK] 40张标准命名首帧齐全。"
+echo "[OK] All 40 standard first-frame files are present."
 
 echo
-echo "==== Step 3: 开始 Wan2.1 生成视频 ===="
+echo "==== Step 3: Start Wan2.1 video generation ===="
 
 PROMPT="Start from the given first frame. Generate a realistic first-person off-road driving video in a rainy muddy condition. The camera must move steadily forward along the visible muddy off-road trail with smooth continuous motion at a slow-to-moderate speed. The viewpoint remains stable, centered, and always faces forward. Preserve the input road layout, vanishing direction, roadside vegetation, scene composition, and overall scene geometry. The ego vehicle remains invisible. No hood, windshield, dashboard, steering wheel, rear-view mirror, windshield wiper, or other vehicles should appear. The video must maintain strong appearance consistency with the provided first frame, especially the overall color tone, brightness, contrast, wet muddy road surface, vegetation, and cloudy overcast lighting. Do not introduce large color deviation from the first frame. The road is a realistic rainy muddy off-road trail with wet dirt, shallow puddles, muddy tire tracks, dark wet soil, and damp roadside vegetation. The road must remain clearly visible and drivable. Maintain realistic outdoor lighting, natural forward motion, high temporal consistency, photorealistic appearance, and no abrupt scene change."
 
@@ -86,7 +86,7 @@ for n in $(seq 0 39); do
         continue
     fi
 
-    # 删除新目录里的同名旧文件，确保真正重新生成
+    # Remove an existing output with the same name to force regeneration.
     rm -f "$SAVE"
 
     python generate.py \

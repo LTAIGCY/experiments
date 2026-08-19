@@ -24,11 +24,11 @@ NEG_PROMPT = (
     "unrealistic motion, camera shake, sudden scene change"
 )
 
-# CogVideoX-5B-I2V 官方常用 49 frames；这里导出 16 fps，使时长约 3.06s
+# CogVideoX-5B-I2V commonly uses 49 frames; export at 16 fps for a duration of about 3.06 seconds.
 NUM_FRAMES = 49
 FPS = 16
 
-# CogVideoX-5B-I2V 原生分辨率更接近 720x480，最后统一转 1280x720
+# CogVideoX-5B-I2V is generated near its native 720x480 resolution and then normalized to 1280x720.
 COG_WIDTH = 720
 COG_HEIGHT = 480
 FINAL_WIDTH = 1280

@@ -65,7 +65,7 @@ def check_comfyui():
             resp.read()
         print("[OK] ComfyUI is running.")
     except Exception as e:
-        raise RuntimeError("ComfyUI 没有启动，请先启动 ComfyUI，再运行这个脚本。") from e
+        raise RuntimeError("ComfyUI is not running. Start ComfyUI before running this script.") from e
 
 
 def natural_key(s):
@@ -84,7 +84,7 @@ def find_raw_images():
     files = sorted(set(files), key=natural_key)
     if len(files) < NUM_IMAGES:
         raise FileNotFoundError(
-            f"只找到 {len(files)} 张 raw 图，需要 {NUM_IMAGES} 张。请确认 raw_000.png ~ raw_039.png 在 {COMFY_INPUT_ROOT}"
+            f"Found only {len(files)} raw images; {NUM_IMAGES} are required. Confirm that raw_000.png through raw_039.png exist in {COMFY_INPUT_ROOT}."
         )
     return files[:NUM_IMAGES]
 
@@ -98,14 +98,14 @@ def find_load_image_node(prompt):
     for node_id, node in prompt.items():
         if node.get("class_type") == "LoadImage" and "image" in node.get("inputs", {}):
             return node_id
-    raise RuntimeError("API 里找不到 LoadImage 节点。")
+    raise RuntimeError("No LoadImage node was found in the API workflow.")
 
 
 def find_save_image_node(prompt):
     for node_id, node in prompt.items():
         if node.get("class_type") == "SaveImage" and "filename_prefix" in node.get("inputs", {}):
             return node_id
-    raise RuntimeError("API 里找不到 SaveImage 节点。")
+    raise RuntimeError("No SaveImage node was found in the API workflow.")
 
 
 def queue_prompt(prompt):
@@ -127,7 +127,7 @@ def wait_until_done(prompt_id, timeout=1800):
         if prompt_id in hist:
             return hist[prompt_id]
         if time.time() - start > timeout:
-            raise TimeoutError(f"ComfyUI 任务超时: {prompt_id}")
+            raise TimeoutError(f"ComfyUI job timed out: {prompt_id}")
         time.sleep(2)
 
 
@@ -155,7 +155,7 @@ def make_firstframes_for_condition(cond, raw_images):
     prefix = cond["firstframe_prefix"]
 
     if not os.path.exists(api_json):
-        raise FileNotFoundError(f"找不到 API 文件：{api_json}")
+        raise FileNotFoundError(f"API workflow file not found: {api_json}")
 
     final_dir = os.path.join(FIRSTFRAME_ROOT, f"{name}_40_firstframes_v1")
     raw_save_dir = os.path.join(COMFY_OUTPUT_ROOT, f"{name}_woc_40_v1")
